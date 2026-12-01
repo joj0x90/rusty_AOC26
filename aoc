@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Small helper for this Advent of Code repo.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+
+YEAR=2026
+pad() { printf "%02d" "$((10#$1))"; }
+
+usage() {
+  cat <<USAGE
+Usage: ./aoc <command> [day]
+  new <day>      scaffold dayXX/ from template/
+  fetch <day>    download input (needs cookie in .aoc-session or \$AOC_SESSION)
+  run <day>      cargo run --release -p dayXX
+  test <day>     cargo test -p dayXX
+  solved <day>   mark a day as fully solved (silences the 2am reminder)
+  status         show which days are solved
+USAGE
+}
+
+cmd=${1:-}; day=${2:-}
+need_day() { [[ -n $day ]] || { usage; exit 1; }; d=$(pad "$day"); }
+
+case $cmd in
+  new)
+    need_day
+    [[ -e day$d ]] && { echo "day$d already exists"; exit 1; }
+    cp -r template "day$d"
+    sed -i "s/dayXX/day$d/; " "day$d/Cargo.toml"
+    sed -i "s/Day XX/Day $d/; s#day/N#day/$((10#$d))#; s/fetch XX/fetch $d/" "day$d/src/main.rs"
+    echo "Created day$d/. Puzzle: https://adventofcode.com/$YEAR/day/$((10#$d))"
+    [[ -n ${AOC_SESSION:-} || -f .aoc-session ]] && "$0" fetch "$d" || true
+    ;;
+  fetch)
+    need_day
+    session=${AOC_SESSION:-$(cat .aoc-session 2>/dev/null || true)}
+    [[ -n $session ]] || { echo "No session cookie. Put it in .aoc-session (gitignored)."; exit 1; }
+    curl -fsS -A "rust-aoc-helper (personal script)" -b "session=$session" \
+      "https://adventofcode.com/$YEAR/day/$((10#$d))/input" -o "day$d/input.txt"
+    echo "Saved day$d/input.txt"
+    ;;
+  run)    need_day; cargo run --release -p "day$d" ;;
+  test)   need_day; cargo test -p "day$d" ;;
+  solved) need_day; touch "day$d/.solved"; echo "day$d marked as solved ⭐⭐" ;;
+  status)
+    for dir in day*/; do
+      dir=${dir%/}; [[ -f $dir/.solved ]] && echo "$dir ⭐⭐" || echo "$dir  …"
+    done
+    ;;
+  *) usage ;;
+esac

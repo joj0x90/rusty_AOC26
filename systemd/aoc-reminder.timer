@@ -1,0 +1,9 @@
+[Unit]
+Description=Advent of Code: check at 02:00 whether yesterday's puzzle is solved
+
+[Timer]
+OnCalendar=2026-12-02..13 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
