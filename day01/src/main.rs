@@ -1,14 +1,12 @@
 //! Advent of Code 2026 – Day 01
 //! https://adventofcode.com/2026/day/1
 
-use std::fs;
+use std::{fs, str::Lines};
 
-// Rename `_input` to `input` once you start using it.
-fn part1(input: &str) -> u64 {
-    let parts = input.lines();
+fn get_list(lines: Lines<'_>) -> Vec<usize> {
     let mut counts = vec![0usize; 1000];
 
-    for part in parts {
+    for part in lines {
         let part = part.trim();
         if part.is_empty() {
             continue;
@@ -16,20 +14,36 @@ fn part1(input: &str) -> u64 {
         let value: usize = part.parse().expect("invalid input");
         counts[value] += 1;
     }
-    let mut pairs: Vec<(usize, usize)> = counts.iter().copied().enumerate().collect();
+    
+    return counts;
+}
+
+// Rename `_input` to `input` once you start using it.
+fn part1(input: &str) -> u64 {
+    let parts = input.lines();
+
+    let mut pairs: Vec<(usize, usize)> = get_list(parts).iter().copied().enumerate().collect();
+     // pair is now (value, count), sort by count ascending
     pairs.sort_by(|a, b| b.1.cmp(&a.1));
 
     let mtotal = pairs[0].0 * pairs[1].0 * pairs[2].0;
     return mtotal as u64;
 }
 
-fn part2(_input: &str) -> u64 {
-    todo!("part 2")
+fn part2(input: &str) -> u64 {
+    let parts = input.lines();
+
+    let mut pairs: Vec<(usize, usize)> = get_list(parts).iter().copied().enumerate().filter(|(_, count)| *count > 0).collect();
+    // pair is now (value, count), sort by count descending
+    pairs.sort_by(|a, b| a.1.cmp(&b.1));
+
+    let mtotal = pairs[0].0 * pairs[1].0 * pairs[2].0;
+    return mtotal as u64;
 }
 
 fn main() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt");
-    let input = fs::read_to_string(path).expect("input.txt missing – run `./aoc fetch 01` or paste it in");
+    let input = fs::read_to_string(path).expect("input.txt missing - run `./aoc fetch 01` or paste it in");
 
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
@@ -69,8 +83,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "fill in EXAMPLE and the expected answer first"]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 0);
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }
