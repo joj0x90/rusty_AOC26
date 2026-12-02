@@ -4,8 +4,23 @@
 use std::fs;
 
 // Rename `_input` to `input` once you start using it.
-fn part1(_input: &str) -> u64 {
-    todo!("part 1")
+fn part1(input: &str) -> u64 {
+    let parts = input.lines();
+    let mut counts = vec![0usize; 1000];
+
+    for part in parts {
+        let part = part.trim();
+        if part.is_empty() {
+            continue;
+        }
+        let value: usize = part.parse().expect("invalid input");
+        counts[value] += 1;
+    }
+    let mut pairs: Vec<(usize, usize)> = counts.iter().copied().enumerate().collect();
+    pairs.sort_by(|a, b| b.1.cmp(&a.1));
+
+    let mtotal = pairs[0].0 * pairs[1].0 * pairs[2].0;
+    return mtotal as u64;
 }
 
 fn part2(_input: &str) -> u64 {
