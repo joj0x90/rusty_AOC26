@@ -3,9 +3,27 @@
 
 use std::fs;
 
-// Rename `_input` to `input` once you start using it.
-fn part1(_input: &str) -> u64 {
-    todo!("part 1")
+const PATTERN: &str = "roygbv";
+
+fn part1(input: &str) -> u64 {
+    let mut count: u64 = 0;
+    let mut pos: u8 = 0;
+    for c in input.chars() {
+        if !PATTERN.contains(c) {
+            panic!("invalid character: {c}");
+        }
+        pos = (pos + 1) % PATTERN.len() as u8;
+        let mut x = PATTERN.chars().nth(pos as usize).unwrap();
+        count += 1;
+        while x != c {
+            // wrap around if at end.
+            pos = (pos + 1) % PATTERN.len() as u8;
+            x = PATTERN.chars().nth(pos as usize).unwrap();
+            count += 1;
+        }
+    }
+
+    return count;
 }
 
 fn part2(_input: &str) -> u64 {
