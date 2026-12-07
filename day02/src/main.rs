@@ -14,7 +14,7 @@ fn part2(_input: &str) -> u64 {
 
 fn main() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt");
-    let input = fs::read_to_string(path).expect("input.txt missing – run `./aoc fetch 02` or paste it in");
+    let input = fs::read_to_string(path).expect("input.txt missing - run `./aoc fetch 02` or paste it in");
 
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
@@ -30,7 +30,6 @@ mod tests {
     const EXAMPLE3: &str = "vvvvvv";
 
     #[test]
-    #[ignore = "fill in EXAMPLE and the expected answer first"]
     fn part1_example() {
         assert_eq!(part1(EXAMPLE1), 11);
         assert_eq!(part1(EXAMPLE2), 30);

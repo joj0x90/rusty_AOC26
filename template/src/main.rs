@@ -14,7 +14,7 @@ fn part2(_input: &str) -> u64 {
 
 fn main() {
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/input.txt");
-    let input = fs::read_to_string(path).expect("input.txt missing – run `./aoc fetch XX` or paste it in");
+    let input = fs::read_to_string(path).expect("input.txt missing - run `./aoc fetch XX` or paste it in");
 
     println!("Part 1: {}", part1(&input));
     println!("Part 2: {}", part2(&input));
