@@ -87,9 +87,15 @@ mod tests {
         assert_eq!(part1(EXAMPLE3), 35);
     }
 
+    // Paste the example from the puzzle text here.
+    const EXAMPLE4: &str = "vrvbvg";
+    const EXAMPLE5: &str = "groovyyoyo";
+    const EXAMPLE6: &str = "roygbvroygbvroygbv";
+
     #[test]
-    #[ignore = "fill in EXAMPLE and the expected answer first"]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE1), 0);
+        assert_eq!(part2(EXAMPLE4), 33);
+        assert_eq!(part2(EXAMPLE5), 55);
+        assert_eq!(part2(EXAMPLE6), 103);
     }
 }
