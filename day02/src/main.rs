@@ -26,8 +26,41 @@ fn part1(input: &str) -> u64 {
     return count;
 }
 
-fn part2(_input: &str) -> u64 {
-    todo!("part 2")
+fn part2(input: &str) -> u64 {
+    let mut count_r : u64 = 0;
+    let mut count_o : u64 = 0;
+    let mut count_y : u64 = 0;
+    let mut count_g : u64 = 0;
+    let mut count_b : u64 = 0;
+    let mut count_v : u64 = 0;
+    let mut count: u64 = 0;
+
+    // first count the occurences of each char.
+    for c in input.chars() {
+        match c {
+            'r' => count_r += 1,
+            'o' => count_o += 1,
+            'y' => count_y += 1,
+            'g' => count_g += 1,
+            'b' => count_b += 1,
+            'v' => count_v += 1,
+            _ => panic!("invalid character: {c}"),
+        }
+    }
+
+    // start at input[0] and determine max distance.
+    let c: char = input.chars().nth(0).unwrap();
+    match c {
+        'r' => count += count_r,
+        'o' => count += count_o,
+        'y' => count += count_y,
+        'g' => count += count_g,
+        'b' => count += count_b,
+        'v' => count += count_v,
+        _ => panic!("invalid character: {c}"),
+    }
+
+    return count;
 }
 
 fn main() {
